@@ -1,16 +1,30 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Spiegelintervention – Deine Stimme | Analoger Aktivismus</title>
-    <link rel="icon" type="image/ico" href="https://www.bht-berlin.de/favicon.ico">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Drei Fragen zur Spiegelintervention und zur eigenen Stimme im Arbeitsalltag.">
+  <title>Spiegelintervention und Abstimmung · Analoger Aktivismus</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <script src="supabase.js" defer></script>
 </head>
 <body>
-
-    <!-- ═══ BHT SVG ILLUSTRATIONSSYSTEM ═══ -->
-    <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+<a class="skip-link" href="#inhalt">Zum Inhalt</a>
+<header class="site-header">
+  <div class="frame header-inner">
+    <a class="wordmark" href="index.html"><span class="wordmark-icon" aria-hidden="true">!</span> Analoger Aktivismus</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="hauptmenue" hidden>Menü<span aria-hidden="true">☰</span></button>
+    <nav class="site-nav" id="hauptmenue" aria-label="Hauptnavigation">
+      <a href="index.html">Projekt</a>
+      <a href="wise2526.html">WiSe 25/26</a>
+      <a href="sose26.html" aria-current="page">SoSe 26</a>
+      <a href="wise2627.html">WiSe 26/27</a>
+    </nav>
+  </div>
+</header>
+<main id="inhalt">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
 
         <!-- Kategorie 1: Köpfe -->
         <symbol id="kopf-07" viewBox="0 0 129.54 151.81">
@@ -91,34 +105,18 @@
         </symbol>
 
     </svg>
+<section class="hero hero-plain">
+  <div class="frame hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">Projektmodul II · Abstimmung</p>
+      <h1 class="tape"><span>Spiegel-</span> <span>intervention</span></h1>
+      <p class="hero-intro">Sieh dich selbst. Was sagt dein Spiegelbild über deine demokratische Haltung?</p>
 
-    <div class="scene"></div>
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-
-    <!-- Hero -->
-    <div class="hero" style="min-height:auto; padding:140px 24px 60px;">
-
-        <!-- Dekorative SVGs -->
-        <div class="hero-deco" aria-hidden="true">
-            <svg class="bht-form bht-magenta deco-1" width="150" height="150">
-                <use href="#form-kreis"/>
-            </svg>
-            <svg class="bht-element bht-blue-pale deco-2" width="80" height="120">
-                <use href="#element-fragezeichen"/>
-            </svg>
-            <svg class="bht-form bht-teal deco-3" width="120" height="120">
-                <use href="#form-hexagon"/>
-            </svg>
-        </div>
-
-        <h1>Spiegelintervention</h1>
-        <p class="hero-sub">Sieh dich selbst. Was sagt dein Spiegelbild über deine demokratische Haltung?</p>
     </div>
 
-    <!-- Abstimmungsbereich -->
-    <div class="vote-section" style="padding-top:0;">
+  </div>
+</section>
+<div class="vote-section" style="padding-top:0;">
         <div class="vote-inner">
 
             <div class="vote-tally reveal">
@@ -288,24 +286,25 @@
             </div>
 
             <div id="postVoteLink" style="display:none; text-align:center; margin-top:2rem;">
-                <a href="sose26.html" class="btn-ghost">Was ist das hier eigentlich?</a>
+                <a href="sose26.html" class="button button-secondary">Was ist das hier eigentlich?</a>
             </div>
 
             <p class="vote-notice">🔒 Eine Stimme pro Gerät · Live-Ergebnisse über Supabase</p>
         </div>
     </div>
-
-    <footer>
-        <div class="footer-bottom">
-            <span>© 2025 Analoger Aktivismus · BHT Berlin</span>
-            <div class="footer-bht">
-                <div class="footer-bht-badge">BHT BERLIN</div>
-                <div class="footer-bht-badge">TRANSFORMATION DESIGN</div>
-            </div>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
-    <script src="supabase.js"></script>
+</main>
+<footer class="site-footer">
+  <div class="frame footer-inner">
+    <div>
+      <a class="wordmark" href="index.html"><span class="wordmark-icon" aria-hidden="true">!</span> Analoger Aktivismus</a>
+      <p>Ein studentisches Projekt der Berliner Hochschule für Technik.</p>
+    </div>
+    <nav aria-label="Weiterführende Links">
+      <a href="https://www.bht-berlin.de/m-tdp">Transformation Design &amp; Print</a>
+      <a href="https://www.netzwerk-grossbeerenstrasse.de">Netzwerk Großbeerenstraße e. V.</a>
+      <a href="archiv/">Zum Archiv <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</footer>
 </body>
 </html>

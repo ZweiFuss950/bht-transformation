@@ -1,79 +1,100 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WiSe 26/27 – Ausblick | Analoger Aktivismus</title>
-    <link rel="icon" type="image/ico" href="https://www.bht-berlin.de/favicon.ico">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Projektmodul III und die Entstehung der KMU-Toolbox für mehr Beteiligung im Meeting.">
+  <title>Vom Experiment zur Toolbox · Analoger Aktivismus</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-    <div class="scene"></div>
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-
-    <nav>
-    <a class="nav-logo" href="index.html">
-        <div class="nav-logo-mark">BHT</div>
-        <div>
-            <div class="nav-title">Analoger Aktivismus</div>
-            <div class="nav-sub">Transformation Design &amp; Print · BHT Berlin</div>
-        </div>
-    </a>
-    <button class="nav-toggle" id="navToggle" aria-label="Menü öffnen">
-        <span></span><span></span><span></span>
-    </button>
-    <div class="nav-links" id="navLinks">
-        <a href="index.html">Projekt</a>
-        <a href="wise2526.html">WiSe 25/26</a>
-        <a href="sose26.html">SoSe 26</a>
-        <a href="wise2627.html">WiSe 26/27</a>
+<a class="skip-link" href="#inhalt">Zum Inhalt</a>
+<header class="site-header">
+  <div class="frame header-inner">
+    <a class="wordmark" href="index.html"><span class="wordmark-icon" aria-hidden="true">!</span> Analoger Aktivismus</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="hauptmenue" hidden>Menü<span aria-hidden="true">☰</span></button>
+    <nav class="site-nav" id="hauptmenue" aria-label="Hauptnavigation">
+      <a href="index.html">Projekt</a>
+      <a href="wise2526.html">WiSe 25/26</a>
+      <a href="sose26.html">SoSe 26</a>
+      <a href="wise2627.html" aria-current="page">WiSe 26/27</a>
+    </nav>
+  </div>
+</header>
+<main id="inhalt">
+<section class="hero hero-toolbox">
+  <div class="frame hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow">Projektmodul III · Wintersemester 2026/27</p>
+      <h1 class="tape"><span>Vom Experiment</span> <span>zur Toolbox</span></h1>
+      <p class="hero-intro">Wie kommen mehr Stimmen in ein Meeting? Aus den Feldversuchen entwickeln wir Formate, mit denen kleine und mittlere Unternehmen Themen gemeinsam sammeln, besprechen und priorisieren können.</p>
+      <div class="hero-actions"><a class="button" href="#prozess">Den Prozess ansehen <span aria-hidden="true">↓</span></a></div>
     </div>
-</nav>
-
-    <div class="hero">
-        <div class="hero-badge">
-            <span class="hero-badge-dot"></span>
-            Kommendes Semester
-        </div>
-        <h1>WiSe 26/27</h1>
-        <p class="hero-sub">
-            Dieses Semester hat noch nicht begonnen. Wir stecken mitten im SoSe 26 
-            und arbeiten an unseren Interventionen.<br>
-            Schau doch dort vorbei!
-        </p>
-        <a href="sose26.html" class="btn-primary" style="display:inline-block; margin-top:2rem;">Zum SoSe 26</a>
+    <div class="hero-art hero-art-toolbox" aria-hidden="true">
+      <span class="art-bubble"></span>
+      <span class="art-punctuation">!</span>
+      <img src="assets/mund.png" alt="" width="387" height="635">
     </div>
-
-    <footer>
-        <div class="footer-grid">
-            <div class="footer-brand">
-                <h3>Analoger Aktivismus</h3>
-                <p>Master Transformation Design &amp; Print · BHT Berlin<br>
-                Partner: Netzwerk Großbeerenstraße e.V.</p>
-            </div>
-            <div class="footer-links">
-                <h5>Semester</h5>
-                <a href="wise2526.html">WiSe 25/26</a>
-                <a href="sose26.html">SoSe 26</a>
-                <a href="wise2627.html">WiSe 26/27</a>
-            </div>
-            <div class="footer-links">
-                <h5>Links</h5>
-                <a href="https://www.bht-berlin.de" target="_blank">BHT Berlin</a>
-                <a href="https://www.netzwerk-grossbeerenstrasse.de" target="_blank">Netzwerk Großbeerenstraße</a>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <span>© 2025 Analoger Aktivismus · BHT Berlin</span>
-            <div class="footer-bht">
-                <div class="footer-bht-badge">BHT BERLIN</div>
-                <div class="footer-bht-badge">TRANSFORMATION DESIGN</div>
-            </div>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
+  </div>
+</section>
+<section class="frame section-block" id="prozess">
+  <div class="section-head reveal">
+    <div>
+      <p class="eyebrow">Digitales Design &amp; integrierte Prozesse</p>
+      <h2>Wie die Toolbox<br>entsteht.</h2>
+    </div>
+    <p>Wir übertragen die Erkenntnisse aus den Interventionen auf einen wiederkehrenden Moment im Arbeitsalltag, das Teammeeting.</p>
+  </div>
+  <ol class="steps proposal-steps">
+    <li class="reveal">
+      <h3>Beobachtungen bündeln</h3>
+      <p>Direkte Einladungen und einfache Handlungen erleichtern den Einstieg. Sichtbare Beiträge und Moderation helfen, aus einzelnen Stimmen ein gemeinsames Gespräch zu machen.</p>
+    </li>
+    <li class="reveal">
+      <h3>Das Meeting in den Blick nehmen</h3>
+      <p>Mit dem Netzwerk schärfen wir die Frage, wie Mitarbeitende eigene Themen einbringen können und wie mit offenen Punkten nach dem Treffen weitergearbeitet wird.</p>
+    </li>
+    <li class="reveal">
+      <h3>Bausteine erproben</h3>
+      <p>Wir entwickeln Methoden für Einstieg, Austausch und Abschluss und planen, sie mit einem Pilotpartner in einem echten Meeting zu testen. Die digitalen Werkzeuge machen Beiträge sichtbar und unterstützen die Moderation.</p>
+    </li>
+  </ol>
+</section>
+<section class="tools-band" id="toolbox">
+  <div class="frame section-block">
+    <div class="section-head reveal">
+      <h2>KMU-Meeting-Tools.</h2>
+      <p>Zwei digitale Werkzeuge für die gemeinsame Themenfindung und den Austausch im Meeting.</p>
+    </div>
+    <div class="tool-grid">
+      <div class="tool-card reveal">
+        <h3>Agendafindung</h3>
+        <p>Alle schlagen Themen vor und priorisieren gemeinsam. Daraus entsteht die Agenda. Offene Themen bleiben für spätere Treffen im Themenspeicher.</p>
+      </div>
+      <div class="tool-card reveal">
+        <h3>Begriffssammlung</h3>
+        <p>Beiträge werden als Live-Wortwolke sichtbar. Häufig genannte Begriffe erscheinen größer und liefern der Runde Anknüpfungspunkte.</p>
+      </div>
+    </div>
+    <div class="tool-action reveal">
+      <a class="button" href="https://bht-transformation.github.io/kmu-toolbox/">Zum Hauptmenü der KMU-Toolbox <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="frame footer-inner">
+    <div>
+      <a class="wordmark" href="index.html"><span class="wordmark-icon" aria-hidden="true">!</span> Analoger Aktivismus</a>
+      <p>Ein studentisches Projekt der Berliner Hochschule für Technik.</p>
+    </div>
+    <nav aria-label="Weiterführende Links">
+      <a href="https://www.bht-berlin.de/m-tdp">Transformation Design &amp; Print</a>
+      <a href="https://www.netzwerk-grossbeerenstrasse.de">Netzwerk Großbeerenstraße e. V.</a>
+      <a href="archiv/">Zum Archiv <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</footer>
 </body>
 </html>
