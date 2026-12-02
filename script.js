@@ -64,6 +64,39 @@ if (motion.matches && 'IntersectionObserver' in window) {
   for (const number of document.querySelectorAll('[data-count]')) countObserver.observe(number);
 }
 
+const pointerMotion = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+
+for (const artwork of document.querySelectorAll('.hero-art')) {
+  const motif = '.art-image, .art-punctuation, .hero-art-photo img';
+  let frame;
+
+  function resetMotif() {
+    cancelAnimationFrame(frame);
+    for (const property of ['--motif-x', '--motif-y', '--motif-angle']) {
+      artwork.style.removeProperty(property);
+    }
+  }
+
+  artwork.addEventListener('pointermove', event => {
+    if (!pointerMotion.matches || event.pointerType !== 'mouse') return;
+    if (!event.target.closest(motif)) {
+      resetMotif();
+      return;
+    }
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      const area = artwork.getBoundingClientRect();
+      const x = (event.clientX - area.left) / area.width - .5;
+      const y = (event.clientY - area.top) / area.height - .5;
+      artwork.style.setProperty('--motif-x', `${x * 22}px`);
+      artwork.style.setProperty('--motif-y', `${y * 18}px`);
+      artwork.style.setProperty('--motif-angle', `${(x - y) * 4}deg`);
+    });
+  });
+  artwork.addEventListener('pointerleave', resetMotif);
+  pointerMotion.addEventListener('change', resetMotif);
+}
+
 for (const carousel of document.querySelectorAll('[data-carousel]')) {
   const slides = [...carousel.querySelectorAll('.quote-slide')];
   if (slides.length < 2) continue;
@@ -71,9 +104,7 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
   const region = carousel.querySelector('.quote-slides');
   const controls = carousel.querySelector('.quote-controls');
   const position = carousel.querySelector('.quote-position');
-  const autoplay = carousel.querySelector('[data-autoplay]');
   let current = 0;
-  let playing = true;
   let visible = !('IntersectionObserver' in window);
   let timer;
 
@@ -86,7 +117,7 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
 
   function schedule() {
     clearTimeout(timer);
-    if (!playing || !motion.matches || !visible || document.hidden ||
+    if (!motion.matches || !visible || document.hidden ||
         carousel.matches(':hover, :focus-within')) return;
     timer = setTimeout(() => {
       showSlide(current + 1);
@@ -96,19 +127,10 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
 
   carousel.querySelector('[data-prev]').addEventListener('click', () => showSlide(current - 1, true));
   carousel.querySelector('[data-next]').addEventListener('click', () => showSlide(current + 1, true));
-  autoplay.addEventListener('click', () => {
-    playing = !playing;
-    autoplay.textContent = playing ? 'Pause' : 'Abspielen';
-    schedule();
-  });
-
   for (const event of ['pointerenter', 'pointerleave', 'focusin', 'focusout']) {
     carousel.addEventListener(event, () => requestAnimationFrame(schedule));
   }
-  motion.addEventListener('change', () => {
-    autoplay.hidden = !motion.matches;
-    schedule();
-  });
+  motion.addEventListener('change', schedule);
   document.addEventListener('visibilitychange', schedule);
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
@@ -118,7 +140,6 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
   }
 
   showSlide(0);
-  autoplay.hidden = !motion.matches;
   controls.hidden = false;
   schedule();
 }

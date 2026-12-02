@@ -282,14 +282,16 @@ button { color: inherit; font: inherit; }
   height: 67%;
   top: 20%;
   left: 9%;
-  transform: rotate(-16deg);
+  --motif-rest-angle: -16deg;
+  transform: rotate(var(--motif-rest-angle));
 }
 
 .hero-art-cover .art-mouth {
   height: 78%;
   top: 5%;
   left: 38%;
-  transform: rotate(9deg);
+  --motif-rest-angle: 9deg;
+  transform: rotate(var(--motif-rest-angle));
 }
 
 .art-mouth { --art-duration: .85s; --art-offset: -.8rem; --art-turn: 5deg; }
@@ -304,11 +306,11 @@ button { color: inherit; font: inherit; }
 
 .hero-art-research::before { background: var(--blue) !important; }
 .hero-art-research .art-bubble::after { background: var(--blue); }
-.hero-art-research .art-hand { top: 4%; left: 32%; height: 92%; transform: rotate(13deg); }
+.hero-art-research .art-hand { top: 4%; left: 32%; height: 92%; --motif-rest-angle: 13deg; transform: rotate(var(--motif-rest-angle)); }
 .hero-art-research .art-punctuation { right: 9%; bottom: 5%; }
 .hero-art-toolbox::before { background: var(--green) !important; }
 .hero-art-toolbox .art-bubble::after { background: var(--green); }
-.hero-art-toolbox .art-mouth { top: 3%; left: 32%; height: 91%; transform: rotate(-9deg); }
+.hero-art-toolbox .art-mouth { top: 3%; left: 32%; height: 91%; --motif-rest-angle: -9deg; transform: rotate(var(--motif-rest-angle)); }
 
 .hero-art-photo {
   display: flex;
@@ -351,7 +353,7 @@ button { color: inherit; font: inherit; }
   border-radius: var(--card-radius);
 }
 
-.chapter, .steps li, .quote-panel, .tool-card {
+.chapter, .steps li, .tool-card {
   border-top: var(--accent-rule) solid var(--card-accent, var(--orange));
 }
 
@@ -504,8 +506,20 @@ button { color: inherit; font: inherit; }
 
 .quote-layout { align-items: center; }
 .quote-panel {
-  --card-accent: var(--pink);
+  position: relative;
   padding: var(--card-space);
+  border-radius: 2rem 2rem 2rem .75rem;
+  margin-bottom: 1.15rem;
+}
+.quote-panel::after {
+  content: "";
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 1.75rem;
+  width: 2.5rem;
+  height: 1.15rem;
+  background: var(--paper);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
 }
 [data-carousel]:has(.quote-controls:not([hidden])) .quote-slides { display: grid; }
 [data-carousel]:has(.quote-controls:not([hidden])) .quote-slide { grid-area: 1 / 1; }
@@ -514,7 +528,6 @@ button { color: inherit; font: inherit; }
 .quote-slide blockquote { font: 900 clamp(1.5rem, 3vw, 2.65rem)/1.17 var(--heading); }
 .quote-slide figcaption { margin-top: .65rem; color: var(--muted); }
 .quote-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: .55rem; align-items: center; margin-top: var(--space-5); }
-.quote-autoplay { flex-basis: 100%; padding: .25rem .5rem; border: 0; background: transparent; font-size: .86rem; }
 .quote-controls button { cursor: pointer; }
 .quote-position { width: 3.5rem; text-align: center; font-size: .86rem; font-variant-numeric: tabular-nums; }
 
@@ -706,10 +719,25 @@ body:has(.case-dialog[open]) { overflow: hidden; }
 
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .steps li, .takeaways li { transition: transform .24s var(--ease-out), background-color .24s var(--ease-out); }
-  .steps li:hover, .takeaways li:hover { transform: translateY(-.18rem); background-color: var(--white); }
   .artifact-cards img { transition: translate .24s var(--ease-out); }
   .artifact-cards img:hover { translate: 0 -.3rem; }
-  .hero-art > .art-image { transition: scale .28s var(--ease-out); }
-  .hero-art:hover > .art-image { scale: 1.035; }
+
+  .hero-art > .art-image, .hero-art > .art-punctuation, .hero-art-photo {
+    transition: transform .24s var(--ease-out);
+  }
+  .hero-art > .art-hand {
+    transform: translate(var(--motif-x, 0px), var(--motif-y, 0px)) rotate(var(--motif-rest-angle));
+  }
+  .hero-art > .art-mouth {
+    transform: translate(calc(var(--motif-x, 0px) * .65), calc(var(--motif-y, 0px) * .8))
+      rotate(calc(var(--motif-rest-angle) + var(--motif-angle, 0deg)));
+  }
+  .hero-art > .art-punctuation {
+    transform: translate(calc(var(--motif-x, 0px) * -.5), calc(var(--motif-y, 0px) * -.5))
+      rotate(calc(12deg - var(--motif-angle, 0deg)));
+  }
+  .hero-art-photo {
+    transform: translate(calc(var(--motif-x, 0px) * .6), calc(var(--motif-y, 0px) * .6))
+      rotate(calc(3deg + var(--motif-angle, 0deg)));
+  }
 }
