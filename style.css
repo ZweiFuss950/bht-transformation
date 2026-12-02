@@ -816,9 +816,15 @@ body:has(.case-dialog[open]) { overflow: hidden; }
 }
 .rundgang-hypothesen, .rundgang-material { padding-inline-start: 1.35rem; }
 .rundgang-hypothesen li + li, .rundgang-material li + li { margin-top: var(--space-2); }
-.rundgang-room { margin-top: clamp(2.2rem, 5vw, 4rem); }
+.rundgang-room {
+  margin-top: clamp(1.75rem, 3.5vw, 3rem);
+  gap: clamp(var(--space-5), 4.5vw, 4rem);
+}
+@media (min-width: 661px) {
+  .rundgang-room { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+}
 .rundgang-gallery {
-  aspect-ratio: 1.33;
+  aspect-ratio: 1.23;
   border-radius: var(--card-radius);
   background: var(--cream-deep);
 }
@@ -829,6 +835,6 @@ body:has(.case-dialog[open]) { overflow: hidden; }
 @media (max-width: 700px) {
   .rundgang-poster { width: min(100%, 12.5rem); }
   .rundgang-feature { row-gap: var(--space-4); }
-  .rundgang-room { margin-top: var(--space-8); }
-  .rundgang-gallery { aspect-ratio: 1.65; }
+  .rundgang-room { margin-top: var(--space-6); }
+  .rundgang-gallery { aspect-ratio: 1.25; }
 }
