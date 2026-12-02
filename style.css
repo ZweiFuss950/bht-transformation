@@ -511,7 +511,7 @@ button { color: inherit; font: inherit; }
   border: 3px solid var(--ink);
   border-radius: 2.1rem 2.55rem 2.25rem 1.45rem;
   margin-bottom: 1.45rem;
-  background: var(--blue);
+  background: var(--orange);
 }
 .quote-panel::before, .quote-panel::after {
   content: "";
@@ -528,9 +528,10 @@ button { color: inherit; font: inherit; }
   left: calc(1.55rem + 3px);
   width: calc(3.1rem - 7px);
   height: calc(1.5rem - 2px);
-  background: var(--blue);
+  background: var(--orange);
 }
-.quote-panel .quote-slide figcaption { color: var(--ink); }
+.quote-panel .quote-slide blockquote { color: var(--white); }
+.quote-panel .quote-slide figcaption, .quote-panel .quote-position { color: #21150f; }
 .quote-panel .round-arrow { background: var(--paper); }
 .quote-panel .round-arrow:hover { background: var(--ink); }
 [data-carousel]:has(.quote-controls:not([hidden])) .quote-slides { display: grid; }
