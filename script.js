@@ -68,24 +68,104 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
   const slides = [...carousel.querySelectorAll('.quote-slide')];
   if (slides.length < 2) continue;
 
+  const region = carousel.querySelector('.quote-slides');
   const controls = carousel.querySelector('.quote-controls');
   const position = carousel.querySelector('.quote-position');
+  const autoplay = carousel.querySelector('[data-autoplay]');
   let current = 0;
+  let playing = true;
+  let visible = !('IntersectionObserver' in window);
+  let timer;
 
-  function showSlide(index) {
+  function showSlide(index, announce = false) {
     current = (index + slides.length) % slides.length;
+    region.setAttribute('aria-live', announce ? 'polite' : 'off');
     slides.forEach((slide, number) => { slide.hidden = number !== current; });
     position.textContent = `${current + 1} / ${slides.length}`;
   }
 
-  carousel.querySelector('[data-prev]').addEventListener('click', () => showSlide(current - 1));
-  carousel.querySelector('[data-next]').addEventListener('click', () => showSlide(current + 1));
+  function schedule() {
+    clearTimeout(timer);
+    if (!playing || !motion.matches || !visible || document.hidden ||
+        carousel.matches(':hover, :focus-within')) return;
+    timer = setTimeout(() => {
+      showSlide(current + 1);
+      schedule();
+    }, 8000);
+  }
+
+  carousel.querySelector('[data-prev]').addEventListener('click', () => showSlide(current - 1, true));
+  carousel.querySelector('[data-next]').addEventListener('click', () => showSlide(current + 1, true));
+  autoplay.addEventListener('click', () => {
+    playing = !playing;
+    autoplay.textContent = playing ? 'Pause' : 'Abspielen';
+    schedule();
+  });
+
+  for (const event of ['pointerenter', 'pointerleave', 'focusin', 'focusout']) {
+    carousel.addEventListener(event, () => requestAnimationFrame(schedule));
+  }
+  motion.addEventListener('change', () => {
+    autoplay.hidden = !motion.matches;
+    schedule();
+  });
+  document.addEventListener('visibilitychange', schedule);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      schedule();
+    }, { threshold: 0.25 }).observe(carousel);
+  }
+
   showSlide(0);
+  autoplay.hidden = !motion.matches;
   controls.hidden = false;
+  schedule();
+}
+
+const caseDialog = document.querySelector('.case-dialog');
+const caseOpeners = new Map();
+
+if (typeof caseDialog?.showModal === 'function') {
+  const title = caseDialog.querySelector('#case-dialog-title');
+  const body = caseDialog.querySelector('.case-dialog-body');
+  let opener;
+
+  for (const card of document.querySelectorAll('.case-grid .case-card')) {
+    const details = card.querySelector('.case-copy > details');
+    const heading = card.querySelector('h3').textContent;
+    const content = details.querySelector('.fold-body');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'button button-secondary case-detail-button';
+    button.textContent = details.querySelector('summary').textContent;
+    button.setAttribute('aria-label', `${button.textContent}: ${heading}`);
+    button.setAttribute('aria-haspopup', 'dialog');
+    details.replaceWith(button);
+
+    button.addEventListener('click', () => {
+      opener = button;
+      title.textContent = heading;
+      body.replaceChildren(content);
+      if (!caseDialog.open) caseDialog.showModal();
+      body.scrollTop = 0;
+    });
+    caseOpeners.set(card.id, button);
+  }
+
+  caseDialog.addEventListener('close', () => {
+    if (!caseDialog.open) opener?.focus({ preventScroll: true });
+  });
 }
 
 function openLinkedDetails() {
-  const linked = document.getElementById(location.hash.slice(1));
+  const id = location.hash.slice(1);
+  const opener = caseOpeners.get(id);
+  if (opener) {
+    opener.click();
+    return;
+  }
+  const linked = document.getElementById(id);
   const details = linked?.matches('details') ? linked : linked?.querySelector(':scope > .case-copy > details');
   if (details) details.open = true;
 }
