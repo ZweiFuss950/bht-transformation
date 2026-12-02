@@ -144,6 +144,44 @@ for (const carousel of document.querySelectorAll('[data-carousel]')) {
   schedule();
 }
 
+for (const [index, gallery] of [...document.querySelectorAll('[data-gallery]')].entries()) {
+  const slides = [...gallery.querySelectorAll('.case-image')];
+  const controls = gallery.querySelector('.case-gallery-controls');
+  let current = 0;
+  let visible = false;
+  let timer;
+
+  function showPhoto(next) {
+    slides[current].setAttribute('aria-hidden', 'true');
+    current = (next + slides.length) % slides.length;
+    slides[current].setAttribute('aria-hidden', 'false');
+  }
+
+  function schedulePhoto() {
+    clearTimeout(timer);
+    if (!motion.matches || !visible || document.hidden || gallery.matches(':hover, :focus-within')) return;
+    timer = setTimeout(() => {
+      showPhoto(current + 1);
+      schedulePhoto();
+    }, 5600 + index * 480);
+  }
+
+  controls.querySelector('[data-prev]').addEventListener('click', () => showPhoto(current - 1));
+  controls.querySelector('[data-next]').addEventListener('click', () => showPhoto(current + 1));
+  controls.hidden = false;
+  for (const event of ['pointerenter', 'pointerleave', 'focusin', 'focusout']) {
+    gallery.addEventListener(event, () => requestAnimationFrame(schedulePhoto));
+  }
+  motion.addEventListener('change', schedulePhoto);
+  document.addEventListener('visibilitychange', schedulePhoto);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      schedulePhoto();
+    }, { threshold: .35 }).observe(gallery);
+  }
+}
+
 const caseDialog = document.querySelector('.case-dialog');
 const caseOpeners = new Map();
 
